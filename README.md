@@ -1,86 +1,95 @@
-# 📦 MemoryBox
+# MemoryBox · 우리의 추억상자
 
-> **MemoryBox**는 사랑과 우정, 여행의 추억을 감성적으로 기록하고 공유할 수 있는  
-> 일정 + 다이어리 + 지도 기반의 통합 기록 앱입니다.
+**일정, 사진, 여행 기록을 한곳에 모아 소중한 순간을 다시 찾아볼 수 있는 iOS 앱입니다.**
 
----
+[App Store에서 보기](https://apps.apple.com/us/app/memorybox/id6744348057) · [백엔드 저장소](https://github.com/jibongPark/memorybox_server)
 
-## ✨ 주요 기능
+## 실제 앱 화면
 
-📅 **데이트 & 여행 일정 관리**  
-  캘린더를 통해 과거와 미래의 소중한 일정을 한눈에 확인할 수 있어요.
+<p align="center">
+  <img src="https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/48/83/dc/4883dcbc-1b83-cb8d-c600-7b54aa939fdf/IMG_1007.PNG/230x499bb.webp" width="190" alt="MemoryBox 여행 지도 화면">
+  <img src="https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/73/f2/7a/73f27a76-d3af-9a5e-7788-0e8fa77754d5/IMG_1009.PNG/230x499bb.webp" width="190" alt="MemoryBox 캘린더 화면">
+  <img src="https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/24/8e/cc/248ecc3a-4fff-dbe8-8e39-fe492f4daaad/IMG_1008.PNG/230x499bb.webp" width="190" alt="MemoryBox 디데이 위젯 설정 화면">
+</p>
 
-📖 **다이어리 기능**  
-  하루의 감정, 추억, 사진을 기록하며 내 일상을 풍부하게 담아보세요.
+<p align="center"><sub>App Store에 게시된 실제 화면: 여행 지도 · 캘린더 · 디데이 위젯 설정</sub></p>
 
-🗺 **지도 기반 추억 저장**  
-  함께한 장소를 지도 위에 남기고, 다시 찾고 싶은 장소로 기록할 수 있어요.
+## 출시 및 개발 현황
 
----
+| 구분 | 내용 |
+| --- | --- |
+| 공개 출시 | iOS 1.0.0 (2025.04.09) |
+| 1.0.1 (2025.04.15) | 디데이 위젯 추가, 캘린더 보완 |
+| 1.0.2 (2025.06.29) | Apple 로그인, 기기 설정에 따른 다크 모드, 친구 기능 추가 |
+| 개발 중인 소스 | 공유 공간, 일정 공유, 우리 낙서장(Live Canvas) 및 스냅샷 위젯, Android 구현 |
+| Android | 개발 중이며 Google Play 출시 여부는 확정하지 않음 |
 
-## 🚀 설치 및 실행
+App Store 버전과 이 저장소의 최신 개발 코드는 동일하지 않습니다. 최신 개발 기능의 출시·실기기 검증 여부는 별도로 구분합니다.
 
-### iOS 
-App Store에서 "MemoryBox"를 검색하거나, 아래 링크를 통해 설치하세요.  
-https://apps.apple.com/us/app/memorybox/id6744348057
+## 주요 기능
 
-### Android *(예정)*
-Google Play 출시 예정입니다.
+- **캘린더·다이어리:** 일정, 할 일, 하루의 기록을 날짜별로 관리
+- **여행 지도:** 방문 장소와 사진, 메모 기록
+- **디데이 위젯:** 선택한 기념일을 홈 화면에서 확인
+- **로그인 및 친구:** Apple 로그인과 친구 기능
 
----
+## 기술 스택
 
+| 영역 | 기술 |
+| --- | --- |
+| UI | Swift, SwiftUI, WidgetKit, AppIntents |
+| Architecture | [The Composable Architecture (TCA)](https://github.com/pointfreeco/swift-composable-architecture), [Swift Dependencies](https://github.com/pointfreeco/swift-dependencies) |
+| Project | Tuist, Swift Package Manager |
+| Data | [Realm](https://www.mongodb.com/docs/realm/sdk/swift/), REST API, Repository |
+| Platform | iOS 17.0 이상 (공개 App Store 버전 기준) |
 
-## 아키텍처
+## 기술적 설계
 
-이 프로젝트는 **기능(feature)** 중심으로 모듈을 분리하고, 각 기능을 **Interface**, **Data**, **Domain** 레이어로 구분하여 유지보수성과 확장성을 높였습니다.
+### 기능별 모듈화 및 의존성 분리
 
-### 🔹 앱(App) 모듈
-- `CalendarFeature_demo_app`: 캘린더 기능만 테스트하는 샘플 앱
-- `MapFeature_demo_app`: 지도 기능만 테스트하는 샘플 앱
-- `coupleapp`: 메인 앱, 모든 기능 통합
+일정, 지도, 위젯 등 기능 단위로 개발을 확장할 수 있도록 화면·상태·도메인·데이터 접근을 분리했습니다. 메인 앱은 기능을 조합하고, 데모 앱에서는 기능을 독립적으로 확인할 수 있도록 구성했습니다.
 
-### 🔸 기능 모듈
-- `CalendarFeature`: 캘린더 기능 UI 및 로직 ( TCA 기반 )
-- `MapFeature`: 지도 기반 기능 UI 및 로직 ( TCA 기반 )
+| 모듈 | 역할 |
+| --- | --- |
+| `coupleapp` | 메인 앱 및 기능 통합 |
+| `CalendarFeature_demo_app`, `MapFeature_demo_app` | 기능별 데모 앱 |
+| `CalendarFeature`, `MapFeature` | 화면 및 상태 관리 |
+| `CalendarFeatureInterface`, `MapFeatureInterface` | 기능 간 직접 결합을 줄이기 위한 인터페이스 |
+| `CalendarData`, `MapData` | API·DB 접근 및 Repository 구현 |
+| `Core`, `Domain`, `RealmKit` | 공통 컴포넌트, 데이터 모델, 로컬 DB |
 
-### 🔸 인터페이스 모듈
-- `CalendarFeatureInterface`, `MapFeatureInterface`: Feature 모듈의 직접적인 의존성을 방지하고, **외부 모듈과의 의존성 방향을 역전시키기 위해 사용되는 추상화 계층**입니다.  
-  이를 통해 Feature는 완전히 독립적인 모듈로 유지되며, 다양한 앱에서 안전하게 재사용 가능합니다.
+[모듈 의존성 그래프(2025년 시점)](graph.png) · [Workspace 구성](Workspace.swift) · [Projects](Projects)
 
-### 🔸 데이터 모듈
-- `CalendarData`, `MapData`: API / DB 연결, Repository 구현
+### 상태 관리와 테스트 가능한 구조
 
-### 🔸 공통 모듈
-- `Core`: 공통 유틸, 상수, UI 컴포넌트 등
-- `Domain`: 데이터 모델 및 도메인 로직
-- `RealmKit`: 로컬 DB 관리 (Realm)
+TCA를 적용한 기능은 State, Action, Reducer, Effect로 화면 상태 변화와 외부 작업을 구분합니다. Swift Dependencies의 `@Dependency`를 사용해 Repository 등의 구현을 교체할 수 있도록 설계했으며, 테스트에서 mock 의존성을 사용할 수 있는 구조입니다.
 
----
+### 위젯과 앱 사이의 데이터 연결
 
-## ⚙️ 상태 관리 및 DI 아키텍처
-MemoryBox는 전 화면과 로직을 [TCA (The Composable Architecture)] 기반으로 구현하여 다음의 구조를 따릅니다:
+앱의 데이터와 이미지를 Widget Extension에서 읽을 수 있도록 App Group을 사용합니다. WidgetKit의 TimelineProvider와 AppIntent를 통해 위젯 설정 및 갱신을 처리합니다.
 
-- State: 기능별로 구조체로 상태를 명시
+개발 중인 Live Canvas에서는 저장된 그림 스냅샷을 App Group 파일 경로에 전달하고 위젯이 읽는 흐름을 구현했습니다. 이 기능은 아래 커밋에서 확인할 수 있으며, 공개 출시된 디데이 위젯과는 별개입니다.
 
-- Action: 사용자 또는 시스템 이벤트를 열거형으로 정의
+- [Widget Extension 소스](Projects/App/Main/coupleapp.WidgetExtension/coupleapp_WidgetExtension.swift)
+- [Live Canvas 스냅샷 연동 구현](https://github.com/jibongPark/ios_coupleapp/commit/be2bf0bf9ce8047cca7f1a2d363232d900a4901b)
 
-- Reducer: 순수 함수로 상태와 액션을 연결
+## 개발 환경 및 검증
 
-- Effect: API 호출, 타이머, 위치 요청 등 외부 작업 처리
+macOS와 Xcode, Tuist가 필요합니다. [mise.toml](mise.toml)에 Tuist 버전(4.40.0)이 정의되어 있습니다.
 
-- Store: 상태 및 로직의 중심점
+```bash
+git clone https://github.com/jibongPark/ios_coupleapp.git
+cd ios_coupleapp
+tuist generate
+open CoupleApp.xcworkspace
+```
 
-또한 Swift Dependencies를 활용해
-모든 의존성을 @Dependency 기반으로 주입하며, 테스트 환경에서는 .mock, .unimplemented 등을 활용하여 유연한 DI를 지원합니다.
+로컬 빌드에는 환경에 맞는 서명, App Group 및 API 설정이 필요할 수 있습니다. 실제 앱 실행 및 테스트 결과는 환경에 따라 달라질 수 있습니다.
 
----
+- [2026년 5월 개발 기능 검증 체크리스트](docs/checklists/2026-05-08-memorybox-verification-checklist.md): iOS·Android 빌드, 캘린더 공유, 오프라인 및 API 오류, 위젯 스냅샷 검증 항목. 체크리스트는 완료된 테스트 결과가 아니라 확인해야 할 시나리오입니다.
+- [주요 개발 작업 PR #13](https://github.com/jibongPark/ios_coupleapp/pull/13)
 
-## 📦 사용한 주요 라이브러리
+## 관련 저장소
 
-| 라이브러리 | 역할 |
-|------------|------|
-| [**The Composable Architecture (TCA)**](https://github.com/pointfreeco/swift-composable-architecture) | 앱의 상태, 액션, 비즈니스 로직을 구조화하고 모듈 단위로 기능을 나누는 **기반 아키텍처 프레임워크** |
-| [**Swift Dependencies**](https://github.com/pointfreeco/swift-dependencies) | `@Dependency`, `DependencyKey` 기반의 **런타임 의존성 주입 및 테스트 지원** |
-| [**Realm**](https://www.mongodb.com/docs/realm/sdk/swift/) | 로컬 데이터 저장을 위한 **경량 NoSQL 데이터베이스**, 사용자 일정/다이어리 정보 저장에 활용 |
-
----
+- [MemoryBox 서버](https://github.com/jibongPark/memorybox_server): TypeScript, Express, MongoDB, REST API
+- [Android 개발 코드](android_memorybox): 개발 중인 Android 프로젝트
